@@ -110,7 +110,7 @@ export function ClarificationsStep({
             STEP 03 · CLARIFICATION QUESTIONS &amp; REPLY DIFF
           </span>
         </div>
-        <h2 className="font-poster text-4xl sm:text-5xl lg:text-6xl uppercase text-[#171411] leading-[0.95]">
+        <h2 className="font-poster text-[2.1rem] sm:text-5xl lg:text-6xl uppercase text-[#171411] leading-[0.95] break-words">
           BEFORE YOU BUILD, ASK.
         </h2>
         <p className="text-sm text-[#77736C] max-w-2xl">
@@ -119,10 +119,10 @@ export function ClarificationsStep({
       </div>
 
       {/* Section 1: Clarification Questions */}
-      <section className="br-card p-5 sm:p-6 space-y-5">
+      <section className="br-card p-4 sm:p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b-2 border-[#171411] pb-3">
           <div>
-            <h3 className="font-editorial text-2xl font-bold uppercase text-[#171411]">
+            <h3 className="font-editorial text-xl sm:text-2xl font-bold uppercase text-[#171411]">
               Questions to Ask the Client
             </h3>
             <p className="text-xs text-[#77736C]">
@@ -134,7 +134,7 @@ export function ClarificationsStep({
             type="button"
             disabled={questions.length === 0}
             onClick={handleCopyQuestions}
-            className="br-btn bg-[#3568FF] text-[#FFFFFF] font-editorial uppercase tracking-wider font-bold text-xs sm:text-sm px-4 py-2 inline-flex items-center gap-2 self-start sm:self-auto whitespace-nowrap cursor-pointer"
+            className="br-btn w-full sm:w-auto justify-center bg-[#3568FF] text-[#FFFFFF] font-editorial uppercase tracking-wider font-bold text-xs sm:text-sm px-4 py-2.5 min-h-[42px] inline-flex items-center gap-2 self-start sm:self-auto whitespace-nowrap cursor-pointer"
           >
             {copyFeedback ? (
               <>
@@ -207,8 +207,8 @@ export function ClarificationsStep({
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 shrink-0 pl-11 sm:pl-0">
-                    <label className="inline-flex items-center gap-1.5 text-xs font-bold uppercase cursor-pointer bg-[#FFFFFF] border-2 border-[#171411] rounded-[2px] px-2.5 py-1.5">
+                  <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto shrink-0 pt-1 sm:pt-0">
+                    <label className="inline-flex items-center gap-1.5 text-xs font-bold uppercase cursor-pointer bg-[#FFFFFF] border-2 border-[#171411] rounded-[2px] px-3 py-2 min-h-[38px]">
                       <input
                         type="checkbox"
                         checked={Boolean(q.isResolved)}
@@ -223,7 +223,7 @@ export function ClarificationsStep({
                       type="button"
                       onClick={() => onDeleteQuestion(q.id)}
                       aria-label={`Delete question ${index + 1}`}
-                      className="p-2 border-2 border-[#171411] rounded-[2px] bg-[#FFFFFF] hover:bg-[#FF2E91] cursor-pointer"
+                      className="p-2 min-h-[38px] min-w-[38px] flex items-center justify-center border-2 border-[#171411] rounded-[2px] bg-[#FFFFFF] hover:bg-[#FF2E91] cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
@@ -239,7 +239,7 @@ export function ClarificationsStep({
                         onUpdateQuestion(q.id, { answerNote: e.target.value })
                       }
                       placeholder="Record client's answer here (optional)..."
-                      className="br-input w-full px-3 py-1.5 text-xs"
+                      className="br-input w-full px-3 py-2 text-base sm:text-xs"
                     />
                   </div>
                 )}
@@ -258,12 +258,12 @@ export function ClarificationsStep({
               if (e.key === 'Enter') handleAddQ();
             }}
             placeholder="Add another clarification question..."
-            className="br-input flex-1 px-3 py-2 text-sm"
+            className="br-input flex-1 min-w-0 px-3 py-2 text-base sm:text-sm"
           />
           <button
             type="button"
             onClick={handleAddQ}
-            className="br-btn bg-[#171411] text-[#C7FF36] font-editorial uppercase tracking-wider font-bold text-xs px-4 py-2 inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+            className="br-btn w-full sm:w-auto bg-[#171411] text-[#C7FF36] font-editorial uppercase tracking-wider font-bold text-xs px-4 py-2.5 min-h-[42px] inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
             <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Add Question</span>
@@ -272,10 +272,10 @@ export function ClarificationsStep({
       </section>
 
       {/* Section 2: Client Clarifications & Reply Comparison */}
-      <section className="br-card p-5 sm:p-6 space-y-5">
+      <section className="br-card p-4 sm:p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b-2 border-[#171411] pb-3">
           <div>
-            <h3 className="font-editorial text-2xl font-bold uppercase text-[#171411]">
+            <h3 className="font-editorial text-xl sm:text-2xl font-bold uppercase text-[#171411]">
               Client Clarifications
             </h3>
             <p className="text-xs text-[#77736C]">
@@ -285,7 +285,7 @@ export function ClarificationsStep({
           <button
             type="button"
             onClick={() => setReplyInput(SAMPLE_CLIENT_REPLY)}
-            className="br-btn bg-[#FFFFFF] text-[#171411] font-editorial uppercase tracking-wider font-bold text-xs px-3 py-1.5 inline-flex items-center gap-1.5 self-start sm:self-auto whitespace-nowrap cursor-pointer"
+            className="br-btn w-full sm:w-auto justify-center bg-[#FFFFFF] text-[#171411] font-editorial uppercase tracking-wider font-bold text-xs px-3 py-2 min-h-[40px] inline-flex items-center gap-1.5 self-start sm:self-auto whitespace-nowrap cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>Load Sample Reply</span>
@@ -302,7 +302,7 @@ export function ClarificationsStep({
             value={replyInput}
             onChange={(e) => setReplyInput(e.target.value)}
             placeholder="Example: We don't need online payments initially. Add WhatsApp ordering instead. Keep the product pages."
-            className="br-input w-full p-3.5 text-sm leading-relaxed"
+            className="br-input w-full p-3.5 text-base sm:text-sm leading-relaxed"
           />
 
           {replyError && (
@@ -319,7 +319,7 @@ export function ClarificationsStep({
             <button
               type="button"
               onClick={handleCompare}
-              className="br-btn bg-[#FF2E91] text-[#171411] font-editorial uppercase tracking-wider font-bold text-sm px-5 py-2.5 inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
+              className="br-btn w-full sm:w-auto justify-center bg-[#FF2E91] text-[#171411] font-editorial uppercase tracking-wider font-bold text-sm px-5 py-3 min-h-[46px] inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
             >
               <GitCompare className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Compare Client Reply</span>
@@ -347,14 +347,14 @@ export function ClarificationsStep({
               return (
                 <div
                   key={entry.id}
-                  className="border-[3px] border-[#171411] rounded-[2px] bg-[#E8E0CE] p-4 sm:p-5 space-y-4"
+                  className="border-[3px] border-[#171411] rounded-[2px] bg-[#E8E0CE] p-3.5 sm:p-5 space-y-4"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b-2 border-[#171411] pb-3">
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-xs font-extrabold font-mono-tabular uppercase tracking-wider text-[#3568FF]">
                         REPLY #{rIdx + 1} · {entry.timestamp}
                       </p>
-                      <p className="text-sm font-bold text-[#171411] italic mt-1">
+                      <p className="text-sm font-bold text-[#171411] italic mt-1 break-words [overflow-wrap:anywhere]">
                         &ldquo;{entry.rawReply}&rdquo;
                       </p>
                     </div>
@@ -362,7 +362,7 @@ export function ClarificationsStep({
                       <button
                         type="button"
                         onClick={() => onApplyAllChanges(entry.id)}
-                        className="br-btn bg-[#C7FF36] text-[#171411] font-editorial uppercase tracking-wider font-bold text-xs px-4 py-2 whitespace-nowrap shrink-0 cursor-pointer"
+                        className="br-btn w-full sm:w-auto justify-center bg-[#C7FF36] text-[#171411] font-editorial uppercase tracking-wider font-bold text-xs px-4 py-2.5 min-h-[42px] whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         Apply Reviewed Changes ({actionableCount})
                       </button>
@@ -409,7 +409,7 @@ export function ClarificationsStep({
                               )}
                             </div>
 
-                            <div className="flex flex-wrap items-center gap-2">
+                            <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
                               <select
                                 aria-label="Override detected reply status"
                                 value={chg.status}
@@ -418,7 +418,7 @@ export function ClarificationsStep({
                                     status: e.target.value as ReplyChangeStatus,
                                   })
                                 }
-                                className="br-input px-2 py-1 text-xs font-bold uppercase cursor-pointer"
+                                className="br-input flex-1 sm:flex-initial min-w-0 px-2.5 py-1.5 text-xs font-bold uppercase cursor-pointer"
                               >
                                 <option value="NEW">NEW</option>
                                 <option value="CHANGED">CHANGED</option>
@@ -434,7 +434,7 @@ export function ClarificationsStep({
                                   <button
                                     type="button"
                                     onClick={() => onApplyChangeToLedger(entry.id, chg.id)}
-                                    className="br-btn bg-[#C7FF36] text-[#171411] font-editorial uppercase font-bold text-xs px-3 py-1 whitespace-nowrap cursor-pointer"
+                                    className="br-btn bg-[#C7FF36] text-[#171411] font-editorial uppercase font-bold text-xs px-3 py-1.5 min-h-[36px] whitespace-nowrap cursor-pointer"
                                   >
                                     Apply to Ledger
                                   </button>
@@ -444,7 +444,7 @@ export function ClarificationsStep({
 
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                             <div
-                              className={`p-2.5 rounded-[2px] border-2 ${
+                              className={`p-2.5 rounded-[2px] border-2 min-w-0 ${
                                 isConflict && !chg.resolved
                                   ? 'bg-[#25211D] border-[#FF2E91] text-[#F2EBDD]'
                                   : 'bg-[#F2EBDD] border-[#171411] text-[#171411]'
@@ -453,11 +453,13 @@ export function ClarificationsStep({
                               <span className="font-extrabold uppercase tracking-wider opacity-75 block mb-0.5">
                                 ORIGINAL REQUIREMENT
                               </span>
-                              <span className="font-bold">{chg.originalRequirement}</span>
+                              <span className="font-bold break-words [overflow-wrap:anywhere]">
+                                {chg.originalRequirement}
+                              </span>
                             </div>
 
                             <div
-                              className={`p-2.5 rounded-[2px] border-2 ${
+                              className={`p-2.5 rounded-[2px] border-2 min-w-0 ${
                                 isConflict && !chg.resolved
                                   ? 'bg-[#25211D] border-[#FF2E91] text-[#F2EBDD]'
                                   : 'bg-[#F2EBDD] border-[#171411] text-[#171411]'
@@ -466,7 +468,9 @@ export function ClarificationsStep({
                               <span className="font-extrabold uppercase tracking-wider opacity-75 block mb-0.5">
                                 LATER CLIENT STATEMENT
                               </span>
-                              <span>{chg.laterStatement}</span>
+                              <span className="break-words [overflow-wrap:anywhere]">
+                                {chg.laterStatement}
+                              </span>
                             </div>
                           </div>
 
@@ -488,13 +492,13 @@ export function ClarificationsStep({
 
                           {/* Manual Resolution Actions strictly for CONFLICTING items */}
                           {isConflict && !chg.resolved && (
-                            <div className="flex flex-wrap items-center gap-2 pt-1">
+                            <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 pt-1">
                               <button
                                 type="button"
                                 onClick={() =>
                                   onResolveConflict(entry.id, chg.id, 'keep_original')
                                 }
-                                className="br-btn bg-[#C7FF36] text-[#171411] font-editorial uppercase font-bold text-xs px-3 py-1.5 cursor-pointer"
+                                className="br-btn w-full sm:w-auto justify-center bg-[#C7FF36] text-[#171411] font-editorial uppercase font-bold text-xs px-3 py-2 min-h-[40px] cursor-pointer"
                               >
                                 Keep Original Scope
                               </button>
@@ -503,7 +507,7 @@ export function ClarificationsStep({
                                 onClick={() =>
                                   onResolveConflict(entry.id, chg.id, 'accept_new')
                                 }
-                                className="br-btn bg-[#FF2E91] text-[#171411] font-editorial uppercase font-bold text-xs px-3 py-1.5 cursor-pointer"
+                                className="br-btn w-full sm:w-auto justify-center bg-[#FF2E91] text-[#171411] font-editorial uppercase font-bold text-xs px-3 py-2 min-h-[40px] cursor-pointer"
                               >
                                 Accept New Statement
                               </button>
@@ -512,7 +516,7 @@ export function ClarificationsStep({
                                 onClick={() =>
                                   onResolveConflict(entry.id, chg.id, 'mark_resolved')
                                 }
-                                className="br-btn bg-[#FFFFFF] text-[#171411] font-editorial uppercase font-bold text-xs px-3 py-1.5 cursor-pointer"
+                                className="br-btn w-full sm:w-auto justify-center bg-[#FFFFFF] text-[#171411] font-editorial uppercase font-bold text-xs px-3 py-2 min-h-[40px] cursor-pointer"
                               >
                                 Mark Resolved
                               </button>
@@ -530,11 +534,11 @@ export function ClarificationsStep({
       </section>
 
       {/* Bottom Step Navigation */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
+      <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
         <button
           type="button"
           onClick={onBack}
-          className="br-btn bg-[#FFFFFF] text-[#171411] font-editorial uppercase tracking-wider font-bold text-sm px-5 py-2.5 inline-flex items-center justify-center gap-2 cursor-pointer"
+          className="br-btn w-full sm:w-auto bg-[#FFFFFF] text-[#171411] font-editorial uppercase tracking-wider font-bold text-sm px-5 py-3 min-h-[46px] inline-flex items-center justify-center gap-2 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>Back to Analysis</span>
@@ -543,7 +547,7 @@ export function ClarificationsStep({
         <button
           type="button"
           onClick={onNext}
-          className="br-btn bg-[#C7FF36] text-[#171411] font-editorial uppercase tracking-wider font-bold text-sm px-6 py-2.5 inline-flex items-center justify-center gap-2 cursor-pointer"
+          className="br-btn w-full sm:w-auto bg-[#C7FF36] text-[#171411] font-editorial uppercase tracking-wider font-bold text-sm px-6 py-3 min-h-[48px] inline-flex items-center justify-center gap-2 cursor-pointer"
         >
           <span>Next: Edit Draft Brief</span>
           <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />

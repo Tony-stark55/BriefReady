@@ -120,16 +120,16 @@ export function AnalysisStep({
     <div className="space-y-8 br-enter">
       {/* Editorial Section Header */}
       <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 border-b-[3px] border-[#171411] pb-6">
-        <div className="space-y-2">
-          <div className="inline-flex items-center gap-3">
-            <span className="w-10 h-10 rounded-full bg-[#C7FF36] text-[#171411] border-2 border-[#171411] font-poster text-xl flex items-center justify-center shrink-0">
+        <div className="space-y-2 min-w-0">
+          <div className="inline-flex items-center gap-2.5 sm:gap-3">
+            <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#C7FF36] text-[#171411] border-2 border-[#171411] font-poster text-lg sm:text-xl flex items-center justify-center shrink-0">
               02
             </span>
-            <span className="text-[11px] font-extrabold uppercase tracking-[0.15em] text-[#171411]">
+            <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.15em] text-[#171411]">
               STEP 02 · REQUIREMENT LEDGER &amp; DELIVERABLES
             </span>
           </div>
-          <h2 className="font-poster text-4xl sm:text-5xl lg:text-6xl uppercase text-[#171411] leading-[0.95]">
+          <h2 className="font-poster text-[2.1rem] sm:text-5xl lg:text-6xl uppercase text-[#171411] leading-[0.95] break-words">
             LET&apos;S MAKE THINGS CLEAR.
           </h2>
           <p className="text-sm text-[#77736C] max-w-2xl">
@@ -137,7 +137,7 @@ export function AnalysisStep({
           </p>
         </div>
 
-        <div className="br-card-beige px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-2.5 shrink-0">
+        <div className="br-card-beige px-3.5 sm:px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-2.5 w-full lg:w-auto shrink-0">
           <label
             htmlFor="project-category-select"
             className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#171411] whitespace-nowrap"
@@ -148,7 +148,7 @@ export function AnalysisStep({
             id="project-category-select"
             value={category}
             onChange={(e) => onChangeCategory(e.target.value as ProjectCategory)}
-            className="br-input px-3 py-1.5 text-sm font-bold cursor-pointer"
+            className="br-input w-full sm:w-auto min-w-0 px-3 py-2 text-base sm:text-sm font-bold cursor-pointer"
           >
             {(Object.keys(CATEGORY_LABELS) as ProjectCategory[]).map((cat) => (
               <option key={cat} value={cat}>
@@ -244,7 +244,7 @@ export function AnalysisStep({
         <button
           type="button"
           onClick={() => setShowAddReq((v) => !v)}
-          className="br-btn bg-[#3568FF] text-[#FFFFFF] font-editorial uppercase tracking-wider font-bold text-xs px-4 py-2 inline-flex items-center gap-1.5 self-start sm:self-auto whitespace-nowrap cursor-pointer"
+          className="br-btn w-full sm:w-auto justify-center bg-[#3568FF] text-[#FFFFFF] font-editorial uppercase tracking-wider font-bold text-xs px-4 py-2.5 min-h-[42px] inline-flex items-center gap-1.5 self-start sm:self-auto whitespace-nowrap cursor-pointer"
         >
           <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>Add Requirement</span>
@@ -390,7 +390,7 @@ export function AnalysisStep({
                     </div>
 
                     {/* Controls */}
-                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <div className="flex flex-wrap items-center gap-2 w-full md:w-auto shrink-0">
                       <select
                         aria-label={`Change status for ${item.title}`}
                         value={item.status}
@@ -400,7 +400,7 @@ export function AnalysisStep({
                             isUserEdited: true,
                           })
                         }
-                        className="br-input px-2.5 py-1.5 text-xs font-bold uppercase cursor-pointer"
+                        className="br-input flex-1 md:flex-initial min-w-0 px-2.5 py-2 text-xs font-bold uppercase cursor-pointer"
                       >
                         <option value="CONFIRMED">CONFIRMED</option>
                         <option value="UNCLEAR">UNCLEAR</option>
@@ -412,7 +412,7 @@ export function AnalysisStep({
                         type="button"
                         onClick={() => startEdit(item)}
                         aria-label={`Edit ${item.title}`}
-                        className="p-2 border-2 border-[#171411] rounded-[2px] bg-[#FFFFFF] hover:bg-[#C7FF36] transition-colors cursor-pointer"
+                        className="p-2.5 min-h-[40px] min-w-[40px] flex items-center justify-center border-2 border-[#171411] rounded-[2px] bg-[#FFFFFF] hover:bg-[#C7FF36] transition-colors cursor-pointer"
                       >
                         <Edit3 className="w-4 h-4" aria-hidden="true" />
                       </button>
@@ -421,7 +421,7 @@ export function AnalysisStep({
                         type="button"
                         onClick={() => onDeleteRequirement(item.id)}
                         aria-label={`Delete ${item.title}`}
-                        className="p-2 border-2 border-[#171411] rounded-[2px] bg-[#FFFFFF] hover:bg-[#FF2E91] transition-colors cursor-pointer"
+                        className="p-2.5 min-h-[40px] min-w-[40px] flex items-center justify-center border-2 border-[#171411] rounded-[2px] bg-[#FFFFFF] hover:bg-[#FF2E91] transition-colors cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" aria-hidden="true" />
                       </button>
@@ -430,22 +430,22 @@ export function AnalysisStep({
 
                   {/* Source Quote & Explanation */}
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-2 border-t-2 border-dashed border-[#171411]/25 text-sm">
-                    <div className="bg-[#E8E0CE] border-2 border-[#171411] rounded-[2px] p-3">
+                    <div className="bg-[#E8E0CE] border-2 border-[#171411] rounded-[2px] p-3 min-w-0">
                       <p className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#171411] mb-1">
                         ORIGINAL CLIENT STATEMENT
                       </p>
-                      <p className="text-xs sm:text-sm text-[#171411] italic break-words">
+                      <p className="text-xs sm:text-sm text-[#171411] italic break-words [overflow-wrap:anywhere]">
                         {item.sourceQuote
                           ? `"${item.sourceQuote}"`
                           : 'Not mentioned in client request.'}
                       </p>
                     </div>
 
-                    <div className="bg-[#F2EBDD] border-2 border-[#171411] rounded-[2px] p-3">
+                    <div className="bg-[#F2EBDD] border-2 border-[#171411] rounded-[2px] p-3 min-w-0">
                       <p className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#77736C] mb-1">
                         CLASSIFICATION RATIONALE
                       </p>
-                      <p className="text-xs sm:text-sm text-[#171411] leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#171411] leading-relaxed break-words">
                         {item.explanation}
                       </p>
                     </div>
@@ -514,7 +514,7 @@ export function AnalysisStep({
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0 pl-8 sm:pl-0">
+              <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
                 <select
                   aria-label={`Deliverable status for ${del.name}`}
                   value={del.status}
@@ -528,7 +528,7 @@ export function AnalysisStep({
                           : undefined,
                     });
                   }}
-                  className="br-input px-2 py-1 text-xs font-bold uppercase cursor-pointer"
+                  className="br-input flex-1 sm:flex-initial min-w-0 px-2.5 py-1.5 text-xs font-bold uppercase cursor-pointer"
                 >
                   <option value="CONFIRMED">Confirmed</option>
                   <option value="TO_BE_CONFIRMED">To be confirmed</option>
@@ -537,7 +537,7 @@ export function AnalysisStep({
                   type="button"
                   onClick={() => onDeleteDeliverable(del.id)}
                   aria-label={`Delete deliverable ${del.name}`}
-                  className="p-1.5 border-2 border-[#171411] rounded-[2px] bg-[#FFFFFF] hover:bg-[#FF2E91] cursor-pointer"
+                  className="p-2 min-h-[38px] min-w-[38px] flex items-center justify-center border-2 border-[#171411] rounded-[2px] bg-[#FFFFFF] hover:bg-[#FF2E91] cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
@@ -556,12 +556,12 @@ export function AnalysisStep({
               if (e.key === 'Enter') handleCreateDel();
             }}
             placeholder="Add new deliverable item..."
-            className="br-input flex-1 px-3 py-2 text-sm"
+            className="br-input flex-1 min-w-0 px-3 py-2 text-base sm:text-sm"
           />
           <select
             value={newDelStatus}
             onChange={(e) => setNewDelStatus(e.target.value as DeliverableStatus)}
-            className="br-input px-3 py-2 text-sm font-bold"
+            className="br-input w-full sm:w-auto min-w-0 px-3 py-2 text-base sm:text-sm font-bold"
           >
             <option value="CONFIRMED">Confirmed</option>
             <option value="TO_BE_CONFIRMED">To be confirmed</option>
@@ -569,7 +569,7 @@ export function AnalysisStep({
           <button
             type="button"
             onClick={handleCreateDel}
-            className="br-btn bg-[#171411] text-[#C7FF36] font-editorial uppercase tracking-wider font-bold text-xs px-4 py-2 inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+            className="br-btn w-full sm:w-auto bg-[#171411] text-[#C7FF36] font-editorial uppercase tracking-wider font-bold text-xs px-4 py-2.5 min-h-[42px] inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
             <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Add Item</span>
@@ -578,11 +578,11 @@ export function AnalysisStep({
       </section>
 
       {/* Bottom Step Navigation */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
+      <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
         <button
           type="button"
           onClick={onBack}
-          className="br-btn bg-[#FFFFFF] text-[#171411] font-editorial uppercase tracking-wider font-bold text-sm px-5 py-2.5 inline-flex items-center justify-center gap-2 cursor-pointer"
+          className="br-btn w-full sm:w-auto bg-[#FFFFFF] text-[#171411] font-editorial uppercase tracking-wider font-bold text-sm px-5 py-3 min-h-[46px] inline-flex items-center justify-center gap-2 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>Back to Request</span>
@@ -591,7 +591,7 @@ export function AnalysisStep({
         <button
           type="button"
           onClick={onNext}
-          className="br-btn bg-[#C7FF36] text-[#171411] font-editorial uppercase tracking-wider font-bold text-sm px-6 py-2.5 inline-flex items-center justify-center gap-2 cursor-pointer"
+          className="br-btn w-full sm:w-auto bg-[#C7FF36] text-[#171411] font-editorial uppercase tracking-wider font-bold text-sm px-6 py-3 min-h-[48px] inline-flex items-center justify-center gap-2 cursor-pointer"
         >
           <span>Next: Questions &amp; Clarifications</span>
           <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />

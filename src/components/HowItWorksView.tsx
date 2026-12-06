@@ -6,12 +6,12 @@ interface HowItWorksViewProps {
 
 export function HowItWorksView({ onGoToWorkspace }: HowItWorksViewProps) {
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8 br-enter">
-      <div className="br-card-black p-6 sm:p-10 space-y-5 relative">
-        <span className="br-tape-blue inline-block px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em] -rotate-1">
+    <div className="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-12 space-y-6 sm:space-y-8 br-enter">
+      <div className="br-card-black p-5 sm:p-10 space-y-4 sm:space-y-5 relative">
+        <span className="br-tape-blue inline-block px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em] sm:-rotate-1">
           METHODOLOGY · PRE-DEVELOPMENT CLARITY
         </span>
-        <h1 className="font-poster text-4xl sm:text-6xl uppercase text-[#F2EBDD] leading-[0.95]">
+        <h1 className="font-poster text-[2.1rem] sm:text-6xl uppercase text-[#F2EBDD] leading-[0.95] break-words">
           TRACK WHAT WAS REQUESTED, CLARIFIED &amp; CHANGED.
         </h1>
         <p className="text-sm sm:text-base text-[#E8E0CE] leading-relaxed max-w-3xl">
@@ -21,7 +21,7 @@ export function HowItWorksView({ onGoToWorkspace }: HowItWorksViewProps) {
           <button
             type="button"
             onClick={onGoToWorkspace}
-            className="br-btn bg-[#C7FF36] text-[#171411] font-editorial uppercase tracking-wider font-bold px-6 py-3 text-sm inline-flex items-center gap-2 cursor-pointer"
+            className="br-btn w-full sm:w-auto justify-center bg-[#C7FF36] text-[#171411] font-editorial uppercase tracking-wider font-bold px-6 py-3 min-h-[46px] text-sm inline-flex items-center gap-2 cursor-pointer"
           >
             <span>OPEN WORKSPACE</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -103,7 +103,7 @@ export function HowItWorksView({ onGoToWorkspace }: HowItWorksViewProps) {
         <button
           type="button"
           onClick={onGoToWorkspace}
-          className="br-btn bg-[#171411] text-[#C7FF36] font-editorial uppercase tracking-wider font-bold px-5 py-2.5 text-sm whitespace-nowrap shrink-0 cursor-pointer"
+          className="br-btn w-full sm:w-auto justify-center bg-[#171411] text-[#C7FF36] font-editorial uppercase tracking-wider font-bold px-5 py-2.5 min-h-[46px] text-sm whitespace-nowrap shrink-0 cursor-pointer"
         >
           START NEW BRIEF
         </button>

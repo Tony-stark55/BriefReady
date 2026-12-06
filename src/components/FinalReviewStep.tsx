@@ -116,7 +116,7 @@ export function FinalReviewStep({
               STEP 05 · FINAL CLIENT-READY BRIEF
             </span>
           </div>
-          <h2 className="font-poster text-4xl sm:text-5xl lg:text-6xl uppercase text-[#171411] leading-[0.95]">
+          <h2 className="font-poster text-[2.1rem] sm:text-5xl lg:text-6xl uppercase text-[#171411] leading-[0.95] break-words">
             READY TO MAKE IT OFFICIAL?
           </h2>
           <p className="text-sm text-[#77736C]">
@@ -124,11 +124,11 @@ export function FinalReviewStep({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 w-full lg:w-auto">
           <button
             type="button"
             onClick={handleSave}
-            className="br-btn bg-[#FFFFFF] text-[#171411] font-editorial uppercase tracking-wider font-bold text-xs px-3.5 py-2.5 inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+            className="br-btn justify-center bg-[#FFFFFF] text-[#171411] font-editorial uppercase tracking-wider font-bold text-xs px-3 py-2.5 min-h-[44px] inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
             <Save className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{saveMessage || 'Save Session'}</span>
@@ -137,7 +137,7 @@ export function FinalReviewStep({
           <button
             type="button"
             onClick={onResetBrief}
-            className="br-btn bg-[#FFFFFF] text-[#171411] font-editorial uppercase tracking-wider font-bold text-xs px-3.5 py-2.5 inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+            className="br-btn justify-center bg-[#FFFFFF] text-[#171411] font-editorial uppercase tracking-wider font-bold text-xs px-3 py-2.5 min-h-[44px] inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
             <RotateCcw className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Reset Brief</span>
@@ -146,7 +146,7 @@ export function FinalReviewStep({
           <button
             type="button"
             onClick={handleDownloadTxt}
-            className="br-btn bg-[#3568FF] text-[#FFFFFF] font-editorial uppercase tracking-wider font-bold text-xs sm:text-sm px-4 py-2.5 inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+            className="br-btn justify-center bg-[#3568FF] text-[#FFFFFF] font-editorial uppercase tracking-wider font-bold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 min-h-[44px] inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
             <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Download TXT</span>
@@ -155,7 +155,7 @@ export function FinalReviewStep({
           <button
             type="button"
             onClick={handleCopy}
-            className="br-btn bg-[#C7FF36] text-[#171411] font-editorial uppercase tracking-wider font-bold text-xs sm:text-sm px-5 py-2.5 inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
+            className="br-btn justify-center bg-[#C7FF36] text-[#171411] font-editorial uppercase tracking-wider font-bold text-xs sm:text-sm px-3.5 sm:px-5 py-2.5 min-h-[44px] inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap cursor-pointer"
           >
             {copyMessage ? (
               <>
@@ -207,38 +207,38 @@ export function FinalReviewStep({
       )}
 
       {/* View Mode Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3">
+        <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
           <button
             type="button"
             onClick={() => setViewMode('formatted')}
-            className={`px-3.5 py-2 text-xs font-editorial uppercase tracking-wider font-bold border-2 border-[#171411] rounded-[2px] inline-flex items-center gap-1.5 cursor-pointer ${
+            className={`px-3 py-2.5 min-h-[42px] text-xs font-editorial uppercase tracking-wider font-bold border-2 border-[#171411] rounded-[2px] inline-flex items-center justify-center gap-1.5 cursor-pointer ${
               viewMode === 'formatted'
                 ? 'bg-[#171411] text-[#C7FF36]'
                 : 'bg-[#FFFFFF] text-[#171411]'
             }`}
           >
-            <LayoutList className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Structured Document</span>
+            <LayoutList className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span className="truncate">Structured</span>
           </button>
           <button
             type="button"
             onClick={() => setViewMode('plaintext')}
-            className={`px-3.5 py-2 text-xs font-editorial uppercase tracking-wider font-bold border-2 border-[#171411] rounded-[2px] inline-flex items-center gap-1.5 cursor-pointer ${
+            className={`px-3 py-2.5 min-h-[42px] text-xs font-editorial uppercase tracking-wider font-bold border-2 border-[#171411] rounded-[2px] inline-flex items-center justify-center gap-1.5 cursor-pointer ${
               viewMode === 'plaintext'
                 ? 'bg-[#171411] text-[#C7FF36]'
                 : 'bg-[#FFFFFF] text-[#171411]'
             }`}
           >
-            <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Plain Text Output</span>
+            <FileText className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span className="truncate">Plain Text</span>
           </button>
         </div>
 
         <button
           type="button"
           onClick={onStartNewBrief}
-          className="br-btn bg-[#FF2E91] text-[#171411] font-editorial uppercase tracking-wider font-bold text-xs px-3.5 py-2 inline-flex items-center gap-1.5 cursor-pointer"
+          className="br-btn w-full sm:w-auto justify-center bg-[#FF2E91] text-[#171411] font-editorial uppercase tracking-wider font-bold text-xs px-3.5 py-2.5 min-h-[42px] inline-flex items-center gap-1.5 cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span>Start New Brief</span>
@@ -247,14 +247,14 @@ export function FinalReviewStep({
 
       {/* Document Output */}
       {viewMode === 'plaintext' ? (
-        <div className="br-card p-4 sm:p-6 bg-[#FFFFFF]">
-          <pre className="whitespace-pre-wrap break-words font-mono-tabular text-xs sm:text-sm text-[#171411] leading-relaxed">
+        <div className="br-card p-3.5 sm:p-6 bg-[#FFFFFF] overflow-hidden">
+          <pre className="whitespace-pre-wrap break-words [overflow-wrap:anywhere] max-w-full font-mono-tabular text-xs sm:text-sm text-[#171411] leading-relaxed">
             {plainText}
           </pre>
         </div>
       ) : (
-        <article className="bg-[#FFFFFF] border-[3px] border-[#171411] shadow-[6px_6px_0px_#171411] rounded-[2px] overflow-hidden">
-          <header className="bg-[#171411] text-[#F2EBDD] p-5 sm:p-8 border-b-[3px] border-[#171411] space-y-2">
+        <article className="bg-[#FFFFFF] border-[3px] border-[#171411] shadow-[4px_4px_0px_#171411] sm:shadow-[6px_6px_0px_#171411] rounded-[2px] overflow-hidden">
+          <header className="bg-[#171411] text-[#F2EBDD] p-4 sm:p-8 border-b-[3px] border-[#171411] space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="bg-[#C7FF36] text-[#171411] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.14em]">
                 {CATEGORY_LABELS[brief.projectCategory]}
@@ -263,17 +263,17 @@ export function FinalReviewStep({
                 BRIEFREADY_ SCOPE SPECIFICATION
               </span>
             </div>
-            <h3 className="font-poster text-3xl sm:text-5xl uppercase text-[#F2EBDD] leading-none pt-1">
+            <h3 className="font-poster text-2xl sm:text-5xl uppercase text-[#F2EBDD] leading-none pt-1 break-words">
               {brief.projectTitle}
             </h3>
           </header>
 
-          <div className="p-5 sm:p-8 lg:p-10 space-y-7">
+          <div className="p-4 sm:p-8 lg:p-10 space-y-6 sm:space-y-7">
             <section className="space-y-2">
               <h4 className="font-editorial text-lg font-bold uppercase tracking-wide border-b-2 border-[#171411] pb-1">
                 A. Project Overview
               </h4>
-              <p className="text-sm sm:text-base text-[#171411] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#171411] leading-relaxed break-words">
                 {brief.overview}
               </p>
             </section>
@@ -282,7 +282,7 @@ export function FinalReviewStep({
               <h4 className="font-editorial text-lg font-bold uppercase tracking-wide border-b-2 border-[#171411] pb-1">
                 B. Original Client Request
               </h4>
-              <blockquote className="p-4 bg-[#E8E0CE] border-2 border-[#171411] rounded-[2px] text-sm italic text-[#171411]">
+              <blockquote className="p-3.5 sm:p-4 bg-[#E8E0CE] border-2 border-[#171411] rounded-[2px] text-sm italic text-[#171411] break-words [overflow-wrap:anywhere]">
                 &ldquo;{brief.originalRequest}&rdquo;
               </blockquote>
             </section>
@@ -480,13 +480,17 @@ export function FinalReviewStep({
                       <p className="text-xs font-extrabold font-mono-tabular text-[#3568FF]">
                         REPLY #{idx + 1} · {r.timestamp}
                       </p>
-                      <p className="text-sm italic">&ldquo;{r.rawReply}&rdquo;</p>
+                      <p className="text-sm italic break-words [overflow-wrap:anywhere]">&ldquo;{r.rawReply}&rdquo;</p>
                       <ul className="space-y-1 text-xs">
                         {r.changes.map((c) => (
                           <li key={c.id} className="flex flex-wrap items-center gap-2">
                             <StatusStamp status={c.status} />
-                            <span className="font-bold">{c.originalRequirement}</span>
-                            <span className="text-[#77736C]">→ {c.laterStatement}</span>
+                            <span className="font-bold break-words [overflow-wrap:anywhere]">
+                              {c.originalRequirement}
+                            </span>
+                            <span className="text-[#77736C] break-words [overflow-wrap:anywhere]">
+                              → {c.laterStatement}
+                            </span>
                           </li>
                         ))}
                       </ul>
@@ -500,11 +504,11 @@ export function FinalReviewStep({
       )}
 
       {/* Bottom Step Navigation */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
+      <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
         <button
           type="button"
           onClick={onBack}
-          className="br-btn bg-[#FFFFFF] text-[#171411] font-editorial uppercase tracking-wider font-bold text-sm px-5 py-2.5 inline-flex items-center justify-center gap-2 cursor-pointer"
+          className="br-btn w-full sm:w-auto bg-[#FFFFFF] text-[#171411] font-editorial uppercase tracking-wider font-bold text-sm px-5 py-3 min-h-[46px] inline-flex items-center justify-center gap-2 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>Back to Draft Brief</span>
@@ -513,7 +517,7 @@ export function FinalReviewStep({
         <button
           type="button"
           onClick={handleCopy}
-          className="br-btn bg-[#C7FF36] text-[#171411] font-editorial uppercase tracking-wider font-bold text-sm px-6 py-2.5 inline-flex items-center justify-center gap-2 cursor-pointer"
+          className="br-btn w-full sm:w-auto bg-[#C7FF36] text-[#171411] font-editorial uppercase tracking-wider font-bold text-sm px-6 py-3 min-h-[48px] inline-flex items-center justify-center gap-2 cursor-pointer"
         >
           <Copy className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>Copy Final Brief</span>

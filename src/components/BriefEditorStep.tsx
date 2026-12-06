@@ -136,16 +136,16 @@ export function BriefEditorStep({
               </span>
             )}
           </div>
-          <h2 className="font-poster text-4xl sm:text-5xl lg:text-6xl uppercase text-[#171411] leading-[0.95]">
+          <h2 className="font-poster text-[2.1rem] sm:text-5xl lg:text-6xl uppercase text-[#171411] leading-[0.95] break-words">
             TURN CHAOS INTO A BRIEF.
           </h2>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 w-full lg:w-auto">
           <button
             type="button"
             onClick={() => setEditingMode((v) => !v)}
-            className={`br-btn font-editorial uppercase tracking-wider font-bold text-xs px-3.5 py-2 inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+            className={`br-btn w-full sm:w-auto justify-center font-editorial uppercase tracking-wider font-bold text-xs px-3.5 py-2.5 min-h-[42px] inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
               editingMode
                 ? 'bg-[#171411] text-[#C7FF36]'
                 : 'bg-[#FFFFFF] text-[#171411]'
@@ -164,28 +164,30 @@ export function BriefEditorStep({
             )}
           </button>
 
-          <button
-            type="button"
-            onClick={handleSave}
-            className="br-btn bg-[#C7FF36] text-[#171411] font-editorial uppercase tracking-wider font-bold text-xs px-3.5 py-2 inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
-          >
-            <Save className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{saveNotice || 'Save Session'}</span>
-          </button>
+          <div className="grid grid-cols-2 sm:flex gap-2">
+            <button
+              type="button"
+              onClick={handleSave}
+              className="br-btn justify-center bg-[#C7FF36] text-[#171411] font-editorial uppercase tracking-wider font-bold text-xs px-3.5 py-2.5 min-h-[42px] inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+            >
+              <Save className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{saveNotice || 'Save Session'}</span>
+            </button>
 
-          <button
-            type="button"
-            onClick={onResetBrief}
-            className="br-btn bg-[#FFFFFF] text-[#171411] font-editorial uppercase tracking-wider font-bold text-xs px-3.5 py-2 inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
-          >
-            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Reset Brief</span>
-          </button>
+            <button
+              type="button"
+              onClick={onResetBrief}
+              className="br-btn justify-center bg-[#FFFFFF] text-[#171411] font-editorial uppercase tracking-wider font-bold text-xs px-3.5 py-2.5 min-h-[42px] inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Reset Brief</span>
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Editorial Document Sheet */}
-      <div className="bg-[#FFFFFF] border-[3px] border-[#171411] shadow-[6px_6px_0px_#171411] rounded-[2px] p-5 sm:p-8 lg:p-10 space-y-8">
+      <div className="bg-[#FFFFFF] border-[3px] border-[#171411] shadow-[4px_4px_0px_#171411] sm:shadow-[6px_6px_0px_#171411] rounded-[2px] p-4 sm:p-8 lg:p-10 space-y-7 sm:space-y-8">
         {/* Document Masthead */}
         <div className="border-b-[3px] border-[#171411] pb-5 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -246,7 +248,7 @@ export function BriefEditorStep({
               Original Client Request (Verbatim)
             </h4>
           </div>
-          <blockquote className="p-4 bg-[#E8E0CE] border-2 border-[#171411] rounded-[2px] text-sm text-[#171411] italic leading-relaxed">
+          <blockquote className="p-3.5 sm:p-4 bg-[#E8E0CE] border-2 border-[#171411] rounded-[2px] text-sm text-[#171411] italic leading-relaxed break-words [overflow-wrap:anywhere]">
             &ldquo;{brief.originalRequest}&rdquo;
           </blockquote>
         </section>
@@ -275,7 +277,7 @@ export function BriefEditorStep({
                   key={item.id}
                   className="flex flex-col sm:flex-row sm:items-center gap-2 p-3 bg-[#F2EBDD] border-2 border-[#171411] rounded-[2px]"
                 >
-                  <div className="flex-1 space-y-1">
+                  <div className="flex-1 min-w-0 space-y-1">
                     {editingMode ? (
                       <input
                         type="text"
@@ -286,13 +288,15 @@ export function BriefEditorStep({
                             isUserEdited: true,
                           })
                         }
-                        className="br-input w-full px-2.5 py-1 text-sm font-bold"
+                        className="br-input w-full px-2.5 py-1.5 text-base sm:text-sm font-bold"
                       />
                     ) : (
-                      <p className="text-sm font-bold text-[#171411]">{item.title}</p>
+                      <p className="text-sm font-bold text-[#171411] break-words [overflow-wrap:anywhere]">
+                        {item.title}
+                      </p>
                     )}
                     {item.sourceQuote && (
-                      <p className="text-xs text-[#77736C] italic">
+                      <p className="text-xs text-[#77736C] italic break-words [overflow-wrap:anywhere]">
                         Source: &ldquo;{item.sourceQuote}&rdquo;
                       </p>
                     )}
@@ -364,7 +368,7 @@ export function BriefEditorStep({
                   key={item.id}
                   className="flex flex-col sm:flex-row sm:items-start gap-2 p-3 bg-[#F2EBDD] border-2 border-[#171411] rounded-[2px]"
                 >
-                  <div className="flex-1 space-y-1">
+                  <div className="flex-1 min-w-0 space-y-1">
                     {editingMode ? (
                       <input
                         type="text"
@@ -375,17 +379,19 @@ export function BriefEditorStep({
                             isUserEdited: true,
                           })
                         }
-                        className="br-input w-full px-2.5 py-1 text-sm font-bold"
+                        className="br-input w-full px-2.5 py-1.5 text-base sm:text-sm font-bold"
                       />
                     ) : (
-                      <p className="text-sm font-bold text-[#171411]">{item.title}</p>
+                      <p className="text-sm font-bold text-[#171411] break-words [overflow-wrap:anywhere]">
+                        {item.title}
+                      </p>
                     )}
                     {item.sourceQuote && (
-                      <p className="text-xs text-[#77736C] italic">
+                      <p className="text-xs text-[#77736C] italic break-words [overflow-wrap:anywhere]">
                         Original wording: &ldquo;{item.sourceQuote}&rdquo;
                       </p>
                     )}
-                    <p className="text-xs text-[#171411]/80">{item.explanation}</p>
+                    <p className="text-xs text-[#171411]/80 break-words">{item.explanation}</p>
                   </div>
                   {editingMode && (
                     <button
@@ -569,7 +575,7 @@ export function BriefEditorStep({
                   )}
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end shrink-0">
                   {editingMode ? (
                     <select
                       aria-label={`Status for ${del.name}`}
@@ -584,7 +590,7 @@ export function BriefEditorStep({
                               : undefined,
                         });
                       }}
-                      className="br-input px-2 py-1 text-xs font-bold uppercase cursor-pointer"
+                      className="br-input flex-1 sm:flex-initial min-w-0 px-2.5 py-1.5 text-xs font-bold uppercase cursor-pointer"
                     >
                       <option value="CONFIRMED">Confirmed</option>
                       <option value="TO_BE_CONFIRMED">To be confirmed</option>
@@ -597,7 +603,7 @@ export function BriefEditorStep({
                       type="button"
                       onClick={() => onDeleteDeliverable(del.id)}
                       aria-label={`Remove deliverable ${del.name}`}
-                      className="p-1.5 border-2 border-[#171411] rounded-[2px] bg-[#FFFFFF] hover:bg-[#FF2E91] cursor-pointer"
+                      className="p-2 min-h-[36px] min-w-[36px] flex items-center justify-center border-2 border-[#171411] rounded-[2px] bg-[#FFFFFF] hover:bg-[#FF2E91] cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
@@ -939,17 +945,19 @@ export function BriefEditorStep({
                   <p className="text-xs font-extrabold font-mono-tabular text-[#3568FF]">
                     REPLY #{rIdx + 1} · {r.timestamp}
                   </p>
-                  <p className="text-xs sm:text-sm italic text-[#171411]">
+                  <p className="text-xs sm:text-sm italic text-[#171411] break-words [overflow-wrap:anywhere]">
                     &ldquo;{r.rawReply}&rdquo;
                   </p>
                   <ul className="space-y-1 text-xs">
                     {r.changes.map((chg) => (
                       <li key={chg.id} className="flex flex-wrap items-center gap-2">
                         <StatusStamp status={chg.status} />
-                        <span className="font-bold text-[#171411]">
+                        <span className="font-bold text-[#171411] break-words [overflow-wrap:anywhere]">
                           {chg.originalRequirement}
                         </span>
-                        <span className="text-[#77736C]">→ {chg.laterStatement}</span>
+                        <span className="text-[#77736C] break-words [overflow-wrap:anywhere]">
+                          → {chg.laterStatement}
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -961,11 +969,11 @@ export function BriefEditorStep({
       </div>
 
       {/* Bottom Navigation */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
+      <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
         <button
           type="button"
           onClick={onBack}
-          className="br-btn bg-[#FFFFFF] text-[#171411] font-editorial uppercase tracking-wider font-bold text-sm px-5 py-2.5 inline-flex items-center justify-center gap-2 cursor-pointer"
+          className="br-btn w-full sm:w-auto bg-[#FFFFFF] text-[#171411] font-editorial uppercase tracking-wider font-bold text-sm px-5 py-3 min-h-[46px] inline-flex items-center justify-center gap-2 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>Back to Clarifications</span>
@@ -974,7 +982,7 @@ export function BriefEditorStep({
         <button
           type="button"
           onClick={onNext}
-          className="br-btn bg-[#C7FF36] text-[#171411] font-editorial uppercase tracking-wider font-bold text-sm px-6 py-2.5 inline-flex items-center justify-center gap-2 cursor-pointer"
+          className="br-btn w-full sm:w-auto bg-[#C7FF36] text-[#171411] font-editorial uppercase tracking-wider font-bold text-sm px-6 py-3 min-h-[48px] inline-flex items-center justify-center gap-2 cursor-pointer"
         >
           <span>Next: Final Review &amp; Export</span>
           <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
